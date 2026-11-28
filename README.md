@@ -2,9 +2,24 @@
 
 Solely backend endpoint with Sanctum authentication that returns token.
 
-## install and run laravel server on docker
+## Run locally
 
-Use sail up -d
+Install dependencies, configure a local MySQL database in `.env`, and run migrations:
+
+```bash
+composer install
+test -f .env || cp .env.example .env
+php artisan key:generate
+php artisan migrate
+```
+
+Start the Laravel development server on port 8083 (configured by `SERVER_PORT` in `.env`):
+
+```bash
+php artisan serve
+```
+
+Keep that command running, then use the endpoints below at `http://127.0.0.1:8083`.
 
 ## create and test login endpoints in postman
 

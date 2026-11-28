@@ -1,20 +1,18 @@
 # Budgeter 2026 - Project Roadmap
 
 ## Current Setup (Source of truth)
-- **Backend**: Laravel API running via Sail.
+- **Backend**: Laravel API running with `php artisan serve`.
 - **Auth**: Sanctum personal access tokens (Bearer token).
 - **Docs**: Scribe generates HTML docs + Postman collection:
   - HTML: `http://localhost:8000/docs`
   - Postman collection: `storage/app/private/scribe/collection.json`
-- **Database**: MySQL in Docker (`mysql` service).
-  - Host access (from your machine): `127.0.0.1:3308` (see `FORWARD_DB_PORT`)
-  - phpMyAdmin: `http://127.0.0.1:8082/` (or `http://127.0.0.1:8082/phpmyadmin/` after container recreate)
+- **Database**: Local MySQL server configured in `.env`.
 
 ## Day-to-day dev flow (what we actually do now)
-1. **Start containers**: `./vendor/bin/sail up -d`
-2. **Clear Laravel caches (when routes/config change)**: `./vendor/bin/sail artisan optimize:clear`
-3. **Run migrations**: `./vendor/bin/sail artisan migrate`
-4. **Generate API docs + Postman**: `./vendor/bin/sail artisan scribe:generate`
+1. **Start the API**: `php artisan serve` (port is set by `SERVER_PORT` in `.env`)
+2. **Clear Laravel caches (when routes/config change)**: `php artisan optimize:clear`
+3. **Run migrations**: `php artisan migrate`
+4. **Generate API docs + Postman**: `php artisan scribe:generate`
 5. **Test with Postman**
    - `POST /api/register` → `{ user, token }`
    - `POST /api/login` → `{ user, token }`
