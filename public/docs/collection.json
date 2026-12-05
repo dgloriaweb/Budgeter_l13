@@ -31,7 +31,7 @@
     ],
     "info": {
         "name": "remo_backend API Documentation",
-        "_postman_id": "6c35ba6a-50a0-4e58-a0bc-bffd6b3ba421",
+        "_postman_id": "ca691420-a3c6-4f06-803b-7c7d09f1cb1d",
         "description": "",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
     },
@@ -221,24 +221,17 @@
             ]
         },
         {
-            "name": "Expenses",
-            "description": "Import and manage expense rows.",
+            "name": "Endpoints",
+            "description": "",
             "item": [
                 {
-                    "name": "List expenses",
+                    "name": "GET api\/categories",
                     "request": {
                         "url": {
                             "host": "{{baseUrl}}",
-                            "path": "api\/expenses",
-                            "query": [
-                                {
-                                    "key": "per_page",
-                                    "value": "50",
-                                    "description": "Items per page (max 200).",
-                                    "disabled": false
-                                }
-                            ],
-                            "raw": "{{baseUrl}}\/api\/expenses?per_page=50"
+                            "path": "api\/categories",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/categories"
                         },
                         "method": "GET",
                         "header": [
@@ -251,17 +244,30 @@
                                 "value": "application\/json"
                             }
                         ],
-                        "body": {
-                            "mode": "raw",
-                            "raw": "{\"per_page\":1}"
-                        },
-                        "description": "List expenses for the authenticated user (paginated)."
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
                     },
                     "response": [
                         {
-                            "header": [],
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "http:\/\/localhost:3000"
+                                }
+                            ],
                             "code": 200,
-                            "body": "{\"success\":true,\"data\":{\"current_page\":1,\"data\":[{\"id\":1,\"user_id\":1,\"title\":\"Namesco ltd domain renewal\",\"amount\":\"-22.99\",\"currency\":\"GBP\",\"transaction_date\":null,\"due_date\":\"2027-04-16\"}]}}",
+                            "body": "[{\"category_id\":1,\"code\":\"devs\",\"name\":\"Fejleszt\\u0151k\",\"description\":\"Term\\u00e9k \\\/ app fejleszt\\u00e9s, UI, funkci\\u00f3k, technikai hib\\u00e1k.\",\"created_at\":\"2026-11-28T21:38:23.000000Z\",\"updated_at\":\"2026-11-28T21:38:23.000000Z\"},{\"category_id\":2,\"code\":\"teacher\",\"name\":\"Oktat\\u00f3\",\"description\":\"Visszajelz\\u00e9s az oktat\\u00f3nak (kotta, tananyag, lecke tartalom).\",\"created_at\":\"2026-11-28T21:38:23.000000Z\",\"updated_at\":\"2026-11-28T21:38:23.000000Z\"},{\"category_id\":3,\"code\":\"management\",\"name\":\"Vezet\\u0151s\\u00e9g\",\"description\":\"\\u00dczleti \\\/ tartalmi d\\u00f6nt\\u00e9sek, priorit\\u00e1sok, szab\\u00e1lyok (nem technikai).\",\"created_at\":\"2026-11-28T21:38:23.000000Z\",\"updated_at\":\"2026-11-28T21:38:23.000000Z\"}]",
                             "name": ""
                         }
                     ]

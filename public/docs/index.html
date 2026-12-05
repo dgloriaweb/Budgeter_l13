@@ -88,13 +88,13 @@
                             </li>
                                                                         </ul>
                             </ul>
-                    <ul id="tocify-header-expenses" class="tocify-header">
-                <li class="tocify-item level-1" data-unique="expenses">
-                    <a href="#expenses">Expenses</a>
+                    <ul id="tocify-header-endpoints" class="tocify-header">
+                <li class="tocify-item level-1" data-unique="endpoints">
+                    <a href="#endpoints">Endpoints</a>
                 </li>
-                                    <ul id="tocify-subheader-expenses" class="tocify-subheader">
-                                                    <li class="tocify-item level-2" data-unique="expenses-GETapi-expenses">
-                                <a href="#expenses-GETapi-expenses">List expenses</a>
+                                    <ul id="tocify-subheader-endpoints" class="tocify-subheader">
+                                                    <li class="tocify-item level-2" data-unique="endpoints-GETapi-categories">
+                                <a href="#endpoints-GETapi-categories">GET api/categories</a>
                             </li>
                                                                         </ul>
                             </ul>
@@ -117,7 +117,7 @@
     </ul>
 
     <ul class="toc-footer" id="last-updated">
-        <li>Last updated: September 22, 2026</li>
+        <li>Last updated: December 5, 2026</li>
     </ul>
 </div>
 
@@ -925,125 +925,124 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                         </form>
 
-                <h1 id="expenses">Expenses</h1>
+                <h1 id="endpoints">Endpoints</h1>
 
-    <p>Import and manage expense rows.</p>
+    
 
-                                <h2 id="expenses-GETapi-expenses">List expenses</h2>
+                                <h2 id="endpoints-GETapi-categories">GET api/categories</h2>
 
 <p>
-<small class="badge badge-darkred">requires authentication</small>
 </p>
 
-<p>List expenses for the authenticated user (paginated).</p>
 
-<span id="example-requests-GETapi-expenses">
+
+<span id="example-requests-GETapi-categories">
 <blockquote>Example request:</blockquote>
 
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://127.0.0.1:8083/api/expenses?per_page=50" \
-    --header "Authorization: Bearer {{auth_token}}" \
+    --get "http://127.0.0.1:8083/api/categories" \
     --header "Content-Type: application/json" \
-    --header "Accept: application/json" \
-    --data "{
-    \"per_page\": 1
-}"
-</code></pre></div>
+    --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://127.0.0.1:8083/api/expenses"
+    "http://127.0.0.1:8083/api/categories"
 );
 
-const params = {
-    "per_page": "50",
-};
-Object.keys(params)
-    .forEach(key =&gt; url.searchParams.append(key, params[key]));
-
 const headers = {
-    "Authorization": "Bearer {{auth_token}}",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
 
-let body = {
-    "per_page": 1
-};
 
 fetch(url, {
     method: "GET",
     headers,
-    body: JSON.stringify(body),
 }).then(response =&gt; response.json());</code></pre></div>
 
 </span>
 
-<span id="example-responses-GETapi-expenses">
+<span id="example-responses-GETapi-categories">
             <blockquote>
             <p>Example response (200):</p>
         </blockquote>
-                <pre>
+                <details class="annotation">
+            <summary style="cursor: pointer;">
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+access-control-allow-origin: http://localhost:3000
+ </code></pre></details>         <pre>
 
-<code class="language-json" style="max-height: 300px;">{
-    &quot;success&quot;: true,
-    &quot;data&quot;: {
-        &quot;current_page&quot;: 1,
-        &quot;data&quot;: [
-            {
-                &quot;id&quot;: 1,
-                &quot;user_id&quot;: 1,
-                &quot;title&quot;: &quot;Namesco ltd domain renewal&quot;,
-                &quot;amount&quot;: &quot;-22.99&quot;,
-                &quot;currency&quot;: &quot;GBP&quot;,
-                &quot;transaction_date&quot;: null,
-                &quot;due_date&quot;: &quot;2027-04-16&quot;
-            }
-        ]
+<code class="language-json" style="max-height: 300px;">[
+    {
+        &quot;category_id&quot;: 1,
+        &quot;code&quot;: &quot;devs&quot;,
+        &quot;name&quot;: &quot;Fejlesztők&quot;,
+        &quot;description&quot;: &quot;Term&eacute;k / app fejleszt&eacute;s, UI, funkci&oacute;k, technikai hib&aacute;k.&quot;,
+        &quot;created_at&quot;: &quot;2026-11-28T21:38:23.000000Z&quot;,
+        &quot;updated_at&quot;: &quot;2026-11-28T21:38:23.000000Z&quot;
+    },
+    {
+        &quot;category_id&quot;: 2,
+        &quot;code&quot;: &quot;teacher&quot;,
+        &quot;name&quot;: &quot;Oktat&oacute;&quot;,
+        &quot;description&quot;: &quot;Visszajelz&eacute;s az oktat&oacute;nak (kotta, tananyag, lecke tartalom).&quot;,
+        &quot;created_at&quot;: &quot;2026-11-28T21:38:23.000000Z&quot;,
+        &quot;updated_at&quot;: &quot;2026-11-28T21:38:23.000000Z&quot;
+    },
+    {
+        &quot;category_id&quot;: 3,
+        &quot;code&quot;: &quot;management&quot;,
+        &quot;name&quot;: &quot;Vezetős&eacute;g&quot;,
+        &quot;description&quot;: &quot;&Uuml;zleti / tartalmi d&ouml;nt&eacute;sek, priorit&aacute;sok, szab&aacute;lyok (nem technikai).&quot;,
+        &quot;created_at&quot;: &quot;2026-11-28T21:38:23.000000Z&quot;,
+        &quot;updated_at&quot;: &quot;2026-11-28T21:38:23.000000Z&quot;
     }
-}</code>
+]</code>
  </pre>
     </span>
-<span id="execution-results-GETapi-expenses" hidden>
+<span id="execution-results-GETapi-categories" hidden>
     <blockquote>Received response<span
-                id="execution-response-status-GETapi-expenses"></span>:
+                id="execution-response-status-GETapi-categories"></span>:
     </blockquote>
-    <pre class="json"><code id="execution-response-content-GETapi-expenses"
+    <pre class="json"><code id="execution-response-content-GETapi-categories"
       data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
 </span>
-<span id="execution-error-GETapi-expenses" hidden>
+<span id="execution-error-GETapi-categories" hidden>
     <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-GETapi-expenses">
+    <pre><code id="execution-error-message-GETapi-categories">
 
 Tip: Check that you&#039;re properly connected to the network.
 If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
 You can check the Dev Tools console for debugging information.</code></pre>
 </span>
-<form id="form-GETapi-expenses" data-method="GET"
-      data-path="api/expenses"
-      data-authed="1"
+<form id="form-GETapi-categories" data-method="GET"
+      data-path="api/categories"
+      data-authed="0"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('GETapi-expenses', this);">
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-categories', this);">
     <h3>
         Request&nbsp;&nbsp;&nbsp;
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-GETapi-expenses"
-                    onclick="tryItOut('GETapi-expenses');">Try it out ⚡
+                    id="btn-tryout-GETapi-categories"
+                    onclick="tryItOut('GETapi-categories');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-GETapi-expenses"
-                    onclick="cancelTryOut('GETapi-expenses');" hidden>Cancel 🛑
+                    id="btn-canceltryout-GETapi-categories"
+                    onclick="cancelTryOut('GETapi-categories');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-GETapi-expenses"
+                    id="btn-executetryout-GETapi-categories"
                     data-initial-text="Send Request 💥"
                     data-loading-text="⏱ Sending..."
                     hidden>Send Request 💥
@@ -1051,28 +1050,16 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </h3>
             <p>
             <small class="badge badge-green">GET</small>
-            <b><code>api/expenses</code></b>
+            <b><code>api/categories</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
-                                <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
-&nbsp;
- &nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="Authorization" class="auth-value"               data-endpoint="GETapi-expenses"
-               value="Bearer {{auth_token}}"
-               data-component="header">
-    <br>
-<p>Example: <code>Bearer {{auth_token}}</code></p>
-            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="GETapi-expenses"
+                              name="Content-Type"                data-endpoint="GETapi-categories"
                value="application/json"
                data-component="header">
     <br>
@@ -1084,39 +1071,13 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="GETapi-expenses"
+                              name="Accept"                data-endpoint="GETapi-categories"
                value="application/json"
                data-component="header">
     <br>
 <p>Example: <code>application/json</code></p>
             </div>
-                            <h4 class="fancy-heading-panel"><b>Query Parameters</b></h4>
-                                    <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>per_page</code></b>&nbsp;&nbsp;
-<small>integer</small>&nbsp;
-<i>optional</i> &nbsp;
- &nbsp;
-                <input type="number" style="display: none"
-               step="any"               name="per_page"                data-endpoint="GETapi-expenses"
-               value="50"
-               data-component="query">
-    <br>
-<p>Items per page (max 200). Example: <code>50</code></p>
-            </div>
-                        <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
-        <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>per_page</code></b>&nbsp;&nbsp;
-<small>integer</small>&nbsp;
-<i>optional</i> &nbsp;
- &nbsp;
-                <input type="number" style="display: none"
-               step="any"               name="per_page"                data-endpoint="GETapi-expenses"
-               value="1"
-               data-component="body">
-    <br>
-<p>Must be at least 1. Must not be greater than 200. Example: <code>1</code></p>
-        </div>
-        </form>
+                        </form>
 
                 <h1 id="system">System</h1>
 

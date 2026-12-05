@@ -1,68 +1,43 @@
-name: Expenses
-description: 'Import and manage expense rows.'
+name: Endpoints
+description: ''
 endpoints:
   -
     custom: []
     httpMethods:
       - GET
-    uri: api/expenses
+    uri: api/categories
     metadata:
       custom: []
-      groupName: Expenses
-      groupDescription: 'Import and manage expense rows.'
+      groupName: Endpoints
+      groupDescription: ''
       subgroup: ''
       subgroupDescription: ''
-      title: 'List expenses'
-      description: 'List expenses for the authenticated user (paginated).'
-      authenticated: true
+      title: ''
+      description: ''
+      authenticated: false
       deprecated: false
     headers:
-      Authorization: 'Bearer {{auth_token}}'
       Content-Type: application/json
       Accept: application/json
     urlParameters: []
     cleanUrlParameters: []
-    queryParameters:
-      per_page:
-        custom: []
-        name: per_page
-        description: 'Items per page (max 200).'
-        required: false
-        example: 50
-        type: integer
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: false
-        deprecated: false
-    cleanQueryParameters:
-      per_page: 50
-    bodyParameters:
-      per_page:
-        custom: []
-        name: per_page
-        description: 'Must be at least 1. Must not be greater than 200.'
-        required: false
-        example: 1
-        type: integer
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        deprecated: false
-    cleanBodyParameters:
-      per_page: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
     fileParameters: []
     responses:
       -
         custom: []
         status: 200
-        content: '{"success":true,"data":{"current_page":1,"data":[{"id":1,"user_id":1,"title":"Namesco ltd domain renewal","amount":"-22.99","currency":"GBP","transaction_date":null,"due_date":"2027-04-16"}]}}'
-        headers: []
-        description: ''
+        content: '[{"category_id":1,"code":"devs","name":"Fejleszt\u0151k","description":"Term\u00e9k \/ app fejleszt\u00e9s, UI, funkci\u00f3k, technikai hib\u00e1k.","created_at":"2026-11-28T21:38:23.000000Z","updated_at":"2026-11-28T21:38:23.000000Z"},{"category_id":2,"code":"teacher","name":"Oktat\u00f3","description":"Visszajelz\u00e9s az oktat\u00f3nak (kotta, tananyag, lecke tartalom).","created_at":"2026-11-28T21:38:23.000000Z","updated_at":"2026-11-28T21:38:23.000000Z"},{"category_id":3,"code":"management","name":"Vezet\u0151s\u00e9g","description":"\u00dczleti \/ tartalmi d\u00f6nt\u00e9sek, priorit\u00e1sok, szab\u00e1lyok (nem technikai).","created_at":"2026-11-28T21:38:23.000000Z","updated_at":"2026-11-28T21:38:23.000000Z"}]'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: 'http://localhost:3000'
+        description: null
     responseFields: []
-    auth:
-      - headers
-      - Authorization
-      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    auth: []
     controller: null
     method: null
     route: null
