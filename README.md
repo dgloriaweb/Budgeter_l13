@@ -13,21 +13,21 @@ php artisan key:generate
 php artisan migrate
 ```
 
-Start the Laravel development server on port 8083 (configured by `SERVER_PORT` in `.env`):
+Start the Laravel development server on port 8000:
 
 ```bash
 php artisan serve
 ```
 
-Keep that command running, then use the endpoints below at `http://127.0.0.1:8083`.
+Keep that command running, then use the endpoints below at `http://127.0.0.1:8000`.
 
 ## create and test login endpoints in postman
 
-POST `http://127.0.0.1:8083/api/register`
+POST `http://127.0.0.1:8000/api/register`
 body: `{ "name": "Sec", "email": "sec@here.now", "password": "...", "password_confirmation": "..." }`
 
 Then:
-POST `http://127.0.0.1:8083/api/auth`
+POST `http://127.0.0.1:8000/api/auth`
 body: `{ "email": "sec@here.now", "password": "..." }`
 
 ## endpoints
